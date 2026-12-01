@@ -6,12 +6,20 @@ date: 2026-09-13
 
 {{< route-map >}}
 
-## Costa Rica & Nicaragua 03.11. - 02.12.2026 🇨🇷🇳🇮 
+## Costa Rica & Nicaragua & El Salvador 03.11. - 01.12.2026 🇨🇷🇳🇮🇸🇻 
 
 - 03.11.26 - 04.11.26 San José 🇨🇷 
 - 04.11.26 - 05.11.26 Liberia 🇨🇷 von dort nach Peñas Blancas und über die Grenze nach Nicaragua 🇳🇮 
 - 05.11.26 - 07.11.26 San Juan del Sur 🇳🇮 
-- 07.11.26 - xx.11.26 Ometepe
+- 07.11.26 - 11.11.26 Ometepe
+- 11.11.26 - 15.11.26 Granada
+- 15.11.26 - 22.11.26 Corn Islands
+- 22.11.26 - 23.11.26 Bluefields
+- 23.11.26 - 27.11.26 León
+- 27.11.26 - 29.11.26 El Cuco 🇸🇻 
+- 29.11.26 - 01.12.26 El Tunco 🇸🇻 
+
+(Layover in Mexico City am 01.12.26 🇲🇽)
 
 
 ## Valencia 11.09. - 13.09.2026 🇪🇸
