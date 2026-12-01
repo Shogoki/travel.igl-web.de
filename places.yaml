@@ -8,6 +8,7 @@
 "Bangkok, Thailand": {lat: 13.7525, lon: 100.4935}
 "Banyuwangi, Java, Indonesia": {lat: -8.2095, lon: 114.3737}
 "Battambang, Cambodia": {lat: 13.102, lon: 103.1998}
+"Bluefields, Nicaragua": {lat: 11.56, lon: -83.97}
 "Bogotá, Colombia": {lat: 4.6534, lon: -74.0836}
 "Buenaventura, Colombia": {lat: 3.8882, lon: -77.0738}
 "Bukit Lawang, Sumatra, Indonesia": {lat: 3.548, lon: 98.1272}
@@ -25,16 +26,20 @@
 "Chachapoyas, Peru": {lat: -6.2293, lon: -77.8715}
 "Chungcheongbuk-do, South Korea": {lat: 36.8527, lon: 127.7153}
 "Chungcheongnam-do, South Korea": {lat: 36.6593, lon: 126.6729}
+"Corn Islands, Nicaragua": {lat: 12.1665, lon: -83.0584}
 "Da Lat, Vietnam": {lat: 11.9402, lon: 108.4376}
 "Da Nang, Vietnam": {lat: 16.0685, lon: 108.224}
 "Daegu, South Korea": {lat: 35.8713, lon: 128.6018}
 "Dahab, Egypt": {lat: 28.4964, lon: 34.5146}
 "Diamantina, Brazil": {lat: -18.2441, lon: -43.6006}
 "Dong Hoi, Vietnam": {lat: 17.4495, lon: 106.5912}
+"El Cuco, El Salvador": {lat: 13.1743, lon: -88.1101}
+"El Tunco, El Salvador": {lat: 13.4948, lon: -89.3829}
 "Forest City, Johor, Malaysia": {lat: 1.338, lon: 103.5868}
 "Fortaleza, Brazil": {lat: -3.7932, lon: -38.528}
 "Frankfurt, Germany": {lat: 50.1106, lon: 8.6821}
 "Gangwon-do, South Korea": {lat: 37.7725, lon: 128.3821}
+"Granada, Nicaragua": {lat: 11.98, lon: -85.95}
 "Guadalajara, Mexico": {lat: 20.672, lon: -103.3384}
 "Gyeongsangbuk-do, South Korea": {lat: 36.5754, lon: 128.5058}
 "Gyeongsangnam-do, South Korea": {lat: 35.3878, lon: 128.3662}
@@ -81,6 +86,7 @@
 "Langkawi, Malaysia": {lat: 6.37, lon: 99.7929}
 "Las Vegas, Nevada, USA": {lat: 36.1674, lon: -115.1484}
 "Leticia, Colombia": {lat: -4.2129, lon: -69.9426}
+"León, Nicaragua": {lat: 12.4, lon: -86.87}
 "Liberia, Costa Rica": {lat: 10.632, lon: -85.4393}
 "Lima, Peru": {lat: -12.046, lon: -77.0306}
 "Los Angeles, California, USA": {lat: 34.0537, lon: -118.2428}
@@ -106,7 +112,6 @@
 "Payakumbuh, Sumatra, Indonesia": {lat: -0.2243, lon: 100.6319}
 "Penang, Malaysia": {lat: 5.4065, lon: 100.2559}
 "Perhentian Kecil Island, Malaysia": {lat: 5.9158, lon: 102.7197}
-"Peñas Blancas, Costa Rica": {lat: 11.2133, lon: -85.6117}
 "Phnom Penh, Cambodia": {lat: 11.5683, lon: 104.9224}
 "Phong Nha, Vietnam": {lat: 17.6475, lon: 106.2729}
 "Phuket, Thailand": {lat: 7.8848, lon: 98.3892}
