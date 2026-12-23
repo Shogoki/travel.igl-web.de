@@ -9,9 +9,16 @@
   site needs consent first.
 
   Posts are linked by slug. A slug that no longer resolves — a draft in a
-  production build — is skipped; the generator only emits slugs of posts
-  that exist, so a typo can't get here.
+  production build, or a post not translated yet on the English page — is
+  skipped; the generator only emits slugs of posts that exist, so a typo
+  can't get here.
+
+  On the English page, country names come from data/iso3166.yaml; place
+  names, trip titles and the occasional transport note ("Nachtbus nach
+  Huaraz") stay as the German list has them.
 */}}
+{{ $lang := site.Language.Lang }}
+{{ $translateCountries := ne $lang hugo.Sites.Default.Language.Lang }}
 {{ $trips := slice }}
 {{ with hugo.Data.route }}
   {{ range .trips }}
@@ -27,8 +34,12 @@
           {{ $posts = $posts | append (dict "t" .Title "u" .RelPermalink "img" $img) }}
         {{ end }}
       {{ end }}
+      {{ $country := .country }}
+      {{ if $translateCountries }}
+        {{ with index hugo.Data.iso3166 (lower .country_code) }}{{ with index . $lang }}{{ $country = index . 0 }}{{ end }}{{ end }}
+      {{ end }}
       {{ $stops = $stops | append (dict
-          "n" .name "c" .country "f" .flag "lat" .lat "lon" .lon
+          "n" .name "c" $country "f" .flag "lat" .lat "lon" .lon
           "from" .from "to" .to "by" .by "l" .label "posts" $posts) }}
     {{ end }}
     {{ $trips = $trips | append (dict "id" .id "title" .title "stops" $stops) }}
@@ -47,18 +58,22 @@
 <link rel="stylesheet" href="{{ "vendor/leaflet/leaflet.css" | relURL }}">
 <link rel="stylesheet" href="{{ "css/route-map.css" | relURL }}">
 <div class="route-map-wrap">
-  <div class="route-filter" role="group" aria-label="Reise auswählen"></div>
+  <div class="route-filter" role="group" aria-label="{{ i18n "chooseTrip" }}"></div>
   <div id="route-map" class="route-map" data-world="{{ "data/world-50m.json" | relURL }}">
-    <noscript><p class="route-map-noscript">Die Karte braucht JavaScript — die ganze Route steht auch in der Liste unten.</p></noscript>
+    <noscript><p class="route-map-noscript">{{ i18n "routeNoscript" }}</p></noscript>
   </div>
-  <ul class="route-legend" aria-label="Legende">
-    <li><span class="route-legend-line route-legend-flug"></span>Flug</li>
-    <li><span class="route-legend-line route-legend-boot"></span>Boot/Fähre</li>
-    <li><span class="route-legend-line route-legend-land"></span>Bus, Zug, Auto</li>
-    {{ with $loc }}<li><span class="route-legend-here"></span>Wir sind gerade hier</li>{{ end }}
+  <ul class="route-legend" aria-label="{{ i18n "legend" }}">
+    <li><span class="route-legend-line route-legend-flug"></span>{{ i18n "legendFlight" }}</li>
+    <li><span class="route-legend-line route-legend-boot"></span>{{ i18n "legendBoat" }}</li>
+    <li><span class="route-legend-line route-legend-land"></span>{{ i18n "legendLand" }}</li>
+    {{ with $loc }}<li><span class="route-legend-here"></span>{{ i18n "hereNow" }}</li>{{ end }}
   </ul>
 </div>
-<script type="application/json" id="route-data">{{ dict "trips" $trips "here" $loc | jsonify | safeJS }}</script>
+{{/* The JS's own strings, in the page's language. */}}
+{{ $t := dict
+    "by" (dict "flug" (i18n "byFlug") "bus" (i18n "byBus") "zug" (i18n "byZug") "auto" (i18n "byAuto") "boot" (i18n "byBoot") "fuss" (i18n "byFuss"))
+    "since" (i18n "since") "all" (i18n "allTrips") "here" (i18n "hereNow") "map" (i18n "mapAttribution") }}
+<script type="application/json" id="route-data">{{ dict "trips" $trips "here" $loc "t" $t | jsonify | safeJS }}</script>
 <script defer src="{{ "vendor/leaflet/leaflet.js" | relURL }}"></script>
 <script defer src="{{ "vendor/topojson-client.min.js" | relURL }}"></script>
 <script defer src="{{ "js/world-outline.js" | relURL }}"></script>

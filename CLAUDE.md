@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A German-language Hugo static site (`travel.igl-web.de`) documenting a travel blog ("Crocs around the world"). Content is plain Markdown posts; the site is built with Hugo and deployed to GitHub Pages via GitHub Actions.
+A German-language Hugo static site (`travel.igl-web.de`) documenting a travel blog ("Crocs around the world"), with a machine-translated English version under `/en/` (see "English version"). Content is plain Markdown posts; the site is built with Hugo and deployed to GitHub Pages via GitHub Actions.
 
 The theme `hugo-theme-cleanwhite` is pulled in as a **git submodule** under `themes/`. Clones that omit submodules will fail to build — use `git clone --recurse-submodules` or run `git submodule update --init` after cloning.
 
@@ -31,9 +31,13 @@ git -C route-data pull
 
 # Build against a local album API instead of the deployed one
 hugo server --config config.toml,config.local.toml
+
+# English version: what's missing or stale / translate it (needs LLM_* set)
+python3 scripts/translate-posts.py --check
+python3 scripts/translate-posts.py
 ```
 
-There are no tests, linters, or package managers — the entire toolchain is Hugo + bash, plus one stdlib-only Python script for the route map (below).
+There are no tests, linters, or package managers — the entire toolchain is Hugo + bash, plus two stdlib-only Python scripts, for the route map and the English translations (below).
 
 ## Deployment
 
@@ -109,7 +113,7 @@ The map on `/unsere-route/` is drawn by `static/js/route-map.js` (Leaflet) from 
 
 `/karte/` (`content/karte.md`, `layouts/shortcodes/country-map.html`, `static/js/country-map.js`, `static/css/country-map.css`) fills in every country we've been to on the same self-hosted outline; clicking one opens its page in the `countries` taxonomy (`/countries/peru/`). Below the map, the same countries as a list — small countries are hard to tap on a phone, and the list works without JavaScript.
 
-- **It needs no upkeep.** The countries come from the `countries` in post front matter, matched by German name against `data/iso3166.yaml` (which also gives each one's outline and flag), and from the stops in `route.yaml`, which add countries we've been to but haven't written about yet. A post from a new country is enough to put it on the map; no language model is involved. A country whose posts are all drafts is still shown if the route has it, with "noch keine Posts" and no link.
+- **It needs no upkeep.** The countries come from the `countries` in post front matter, matched by name against `data/iso3166.yaml` (`de` names; on `/en/karte/` the `en` ones too) (which also gives each one's outline and flag), and from the stops in `route.yaml`, which add countries we've been to but haven't written about yet. A post from a new country is enough to put it on the map; no language model is involved. A country whose posts are all drafts is still shown if the route has it, with "noch keine Posts" and no link.
 - A front matter name the table doesn't know ("Atlantis") is matched through the route stops its posts are linked to, and otherwise left off with a build warning; add the name to that country's `de` list in `data/iso3166.yaml`. An unknown `country_code` in the route data is warned about too. Neither fails the build.
 - **States**: where Natural Earth has them at 1:50m (USA, Kanada, Brasilien, Australien, Indonesien; also China, India, Russia, South Africa), the states our stops lie in get the country's colour and the rest of the country a light tint. The JS finds them from the stops' coordinates (`static/data/states-50m.json`, built as described in `static/vendor/README.md`); a stop on an island too small for the outline goes to the nearest state, which can be the wrong one (Pulau Pramuka, part of Jakarta, lands in Banten). Mexico has no states at this scale, and a country that's only in the front matter has no stops, so it's filled whole.
 - Colours: each country's hue steps on by the golden angle, in the order we first got there (its first stop or post, whichever is earlier), so all of them differ and a new country doesn't recolour the others; a hue within 45° of a bordering country's is skipped.
@@ -121,7 +125,7 @@ The site uses the `hugo-theme-cleanwhite` theme but **overrides** specific templ
 
 - `layouts/_default/baseof.html` — adds the "Wir sind gerade hier" location badge (a pill above the site title, styled in `static/css/header.css`), reading `data/location.yaml` (`name` + `url`). Update that data file to change the displayed current location.
 - `layouts/_default/page.html` — post template; formats dates with Hugo's own localization (`.Date | time.Format ":date_full"` → "Mittwoch, 3. Juli 2024", driven by `locale = 'de-DE'` in `config.toml`), and injects the image gallery partial before post content. The post header's background is the post's featured photo (`medium` below 1100px, the original above, under a dark gradient for the white title); `image:` in front matter overrides it, and pages without an album fall back to `header_image`. The prev/next links are for posts only: the standalone pages share the root section and would otherwise link to each other. **It must be named `page.html`, not `single.html`.** Hugo v0.146 reworked template lookup so `page.html` outranks `single.html`, and the theme ships its own `_default/page.html`. While this file was called `single.html`, the theme's minimal page template silently won on every build: no galleries, no German dates, no post header, no prev/next — with no build error, because CI installs the latest Hugo.
-- `layouts/partials/*.html` — overrides for `head`, `nav`, `footer`, `comments`, `image-gallery`, `post_list`, `pagination` (German "Neuere/Ältere Posts").
+- `layouts/partials/*.html` — overrides for `head`, `nav`, `footer`, `comments`, `image-gallery`, `post_list`, `pagination` (translated "Neuere/Ältere Posts").
 - `layouts/partials/footer.html` — social links from `[params.social]` as inline SVGs from `assets/icons/` (sources and licences in `assets/icons/README.md`). A configured network without an icon there triggers a build warning. The theme's footer JavaScript (table of contents, tag cloud, FastClick, Baidu, PlantUML, language switcher) is deliberately gone — nothing here used it.
 
 ### Third-party code
@@ -129,6 +133,20 @@ The site uses the `hugo-theme-cleanwhite` theme but **overrides** specific templ
 jQuery 1.12.4 and PhotoSwipe 4.1.1 are self-hosted under `static/vendor/`, byte-identical to the CDN builds the site used to load (same SRI hashes). So are Leaflet 1.9.4 and topojson-client 3.1.0 for the route and country maps, plus the Natural Earth outline in `static/data/` — sources, licences and hashes in `static/vendor/README.md`. Leaflet and topojson load only on those two pages. jQuery, `bootstrap.js` and the theme's `hux-blog.js` load with `defer`, so **no inline script may call `$` or `jQuery` at parse time** — wrap such code in a `DOMContentLoaded` listener. PhotoSwipe's CSS and JS are only included by `image-gallery.html`, i.e. only on posts with a gallery.
 
 Before editing a partial, check whether the override exists locally; if not, copy from `themes/hugo-theme-cleanwhite/layouts/...` into `./layouts/...` rather than editing inside the submodule.
+
+### English version
+
+German is the original and stays at the root, so no German URL changed; the English site is the same site under `/en/`, built by Hugo's multilingual mode (`[languages]` in `config.toml`). The nav has a DE/EN link to the same page in the other language (or that language's homepage, if the page isn't translated), and `<head>` has `hreflang` alternates.
+
+- **Content**: `content.en/` mirrors `content/`. A translation is the file at the same path (`content/post/14-salsa.md` ↔ `content.en/post/14-salsa.md`), which is how Hugo pairs them, so slugs are the German ones (`/en/post/14-salsa/`) and the route map's slug links work in both languages. A German post without a translation simply doesn't exist in `/en/`.
+- **Translations are made by `scripts/translate-posts.py`**, with the same `LLM_*` variables as the route script (whose client it reuses). It translates pages that have no translation yet or whose German text changed — each translation stores a hash of the German title, categories and body it was made from in `translated_from` — validates the answer (headings and the dates in them, shortcodes, URLs, length) and retries once. The rest of the front matter (date, author, album, featured, draft, …) is copied over from the German on every run, without the model; `countries` is mapped to English through `data/iso3166.yaml`, `aliases` dropped. Drafts wait until they're published. The style guide is `PROMPT` in the script.
+- **Run it by hand, after pushing new German posts**, then commit `content.en/`: CI only reports (a `::notice::` from the "Check English translations" step) and never commits — translations committed from CI would put bot commits on `main` again (see "Route map"). Until then the post is missing from `/en/`; nothing breaks.
+- **Hand edits to a translation**: set `machine_translated: false` in it, or the next change to the German overwrites it. The script then only reports it as stale. After a German change that needs no retranslation (a typo), `--stamp post/x.md` marks the translation current; `--redo 14-` retranslates on demand.
+- The first round (all 107 published posts, `unsere-route.md`, `karte.md`) was translated by Claude agents to the same style guide, then stamped by the script.
+- **UI strings** come from `i18n/de.toml` and `i18n/en.toml` (`{{ i18n "key" }}`); a string added to a template goes into both. The two map scripts get theirs from their shortcodes (`t` in the route data JSON, `data-t` on the country map). Per-language settings (description, menu, 404 title) are under `[languages.en.params]`; `locale = 'en-GB'` gives English dates ("Thursday, 15 September 2022").
+- Translated posts open with a short italic line, "*Machine-translated from the German original.*", linking to the German post (`page.html`, `static/css/translation.css`).
+- **Comments**: an English page uses its German original's giscus thread (`comments.html` pins giscus's term to the German path), so a post has one conversation in whatever language.
+- On the English route map, country names come from `data/iso3166.yaml`; trip titles and transport notes ("Nachtbus nach Huaraz") are the German ones, since `route.yaml` is generated from the German list only. The English `unsere-route.md` is a translation of that list and plays no part in the map.
 
 ### Comments
 
@@ -138,11 +156,11 @@ Uses [giscus](https://giscus.app) (GitHub Discussions) — config is under `[par
 
 - `data/location.yaml` — current location banner (name + Google Maps URL) and the route map's "you are here" marker (`lat`/`lon`). Update all four together.
 - `route.yaml`, `places.yaml` — route map data, generated; they live on the `route-data` branch, not in `data/` (see "Route map"). Only `places.yaml` coordinates are meant to be hand-corrected.
-- `data/iso3166.yaml` — every country's ISO codes, flag and German names, for the country map (see "Country map"); add a German name there if the front matter uses one it doesn't know.
+- `data/iso3166.yaml` — every country's ISO codes, flag and German and English names, for the country map (see "Country map") and the translated `countries`; add a name there if the front matter uses one it doesn't know.
 
 ## Conventions
 
-- Site language is German (`defaultContentLanguage = 'de'`, `locale = 'de-DE'`); post titles, UI strings, and date formatting are German. Preserve this when adding content or UI text.
+- The site's language is German (`defaultContentLanguage = 'de'`), and posts are written in German, in `content/`. English is a derived translation (see "English version"): don't write posts in `content.en/`, and put UI text in `i18n/*.toml`, not in templates.
 - Preserve legacy WordPress URLs via the `aliases` front-matter list when migrating or renaming posts.
 - Photos are never committed — they are served through the API's image proxy, which caches them at the edge.
 - Adding a post with a new album, or photos to an existing one, needs no extra step: the next deploy picks them up.

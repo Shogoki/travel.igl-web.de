@@ -1,6 +1,6 @@
 <!-- Pagination -->
 {{/*
-  Overrides the theme's, which said "Newer Posts" / "Older Posts".
+  Overrides the theme's, which always said "Newer Posts" / "Older Posts".
 
   Rendered twice by posts.html and term.html: above the list ("top": true) and
   below it. Someone paging back through ~12 pages to find an old post would
@@ -12,19 +12,19 @@
 */}}
 {{ $pag := .page.Paginator }}
 {{ if gt $pag.TotalPages 1 }}
-<nav class="pager-nav{{ if .top }} pager-nav-top{{ end }}" aria-label="{{ if .top }}Seiten (oben){{ else }}Seiten{{ end }}">
+<nav class="pager-nav{{ if .top }} pager-nav-top{{ end }}" aria-label="{{ if .top }}{{ i18n "pagesTop" }}{{ else }}{{ i18n "pages" }}{{ end }}">
 <ul class="pager">
     {{ if $pag.HasPrev }}
     <li class="previous">
-        <a href="{{ $pag.Prev.URL }}" rel="prev">&larr; Neuere<span class="pager-word"> Posts</span></a>
+        <a href="{{ $pag.Prev.URL }}" rel="prev">&larr; {{ i18n "newer" }}<span class="pager-word"> {{ i18n "postsWord" }}</span></a>
     </li>
     {{ end }}
     <li class="pager-status">
-        <span class="pager-word">Seite </span>{{ $pag.PageNumber }}<span class="pager-word"> von</span><span class="pager-slash"> /</span> {{ $pag.TotalPages }}
+        <span class="pager-word">{{ i18n "page" }} </span>{{ $pag.PageNumber }}<span class="pager-word"> {{ i18n "pageOf" }}</span><span class="pager-slash"> /</span> {{ $pag.TotalPages }}
     </li>
     {{ if $pag.HasNext }}
     <li class="next">
-        <a href="{{ $pag.Next.URL }}" rel="next">Ältere<span class="pager-word"> Posts</span> &rarr;</a>
+        <a href="{{ $pag.Next.URL }}" rel="next">{{ i18n "older" }}<span class="pager-word"> {{ i18n "postsWord" }}</span> &rarr;</a>
     </li>
     {{ end }}
 </ul>

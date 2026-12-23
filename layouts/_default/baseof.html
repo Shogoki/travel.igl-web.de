@@ -15,7 +15,7 @@
                          title, styled inline. */}}
                     {{ with hugo.Data.location }}
                     <a class="location-badge" href="{{ .url }}" target="_blank" rel="noopener">
-                        <span class="location-badge-label">Wir sind gerade hier:</span>
+                        <span class="location-badge-label">{{ i18n "hereNow" }}:</span>
                         <strong>{{ .name }}</strong>
                     </a>
                     {{ end }}

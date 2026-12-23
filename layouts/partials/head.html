@@ -23,7 +23,7 @@
         {{ with partial "post-lead.html" . }}{{ $description = printf "%s: %s" . $description }}{{ end }}
         {{ $description = $description | truncate 160 }}
       {{ else if eq .Kind "term" }}
-        {{ $description = printf "Alle Posts aus %s – %s" .Title site.Params.description }}
+        {{ $description = i18n "termDescription" (dict "term" .Title "site" site.Params.description) }}
       {{ else }}
         {{ $description = site.Params.description }}
       {{ end }}
@@ -49,7 +49,8 @@
 
     <meta name="description" content="{{ $description }}">
     <meta property="og:site_name" content="{{ site.Title }}">
-    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+    {{ range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">{{ end }}
     <meta property="og:type" content="{{ if eq .Kind "page" }}article{{ else }}website{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:title" content="{{ $title }}">
@@ -74,6 +75,14 @@
     <title>{{ if or .IsHome (not .Title) }}{{ site.Params.SEOTitle }}{{ else }}{{ .Title }} | {{ site.Params.SEOTitle }}{{ end }}</title>
 
     <link rel="canonical" href="{{ .Permalink }}">
+    {{/* The same page in every language it exists in, itself included;
+         German, the original, is the default for any other language. */}}
+    {{ with .Translations }}
+    {{ range $.AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Locale | lower }}" href="{{ .Permalink }}">
+    {{ if eq .Language.Lang hugo.Sites.Default.Language.Lang }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
+    {{ end }}
+    {{ end }}
 
     {{ if .Site.Params.disqus_proxy }}
     <link rel="stylesheet" href="{{ "css/iDisqus.min.css" | relURL }}"/>

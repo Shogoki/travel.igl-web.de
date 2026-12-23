@@ -43,14 +43,14 @@
 					srcset="{{ $base }}/small.jpg {{ $photo.smallWidth }}w, {{ $base }}/medium.jpg {{ $photo.mediumWidth }}w"
 					sizes="(min-width: 1200px) 236px, (min-width: 992px) 253px, (min-width: 768px) 233px, (min-width: 480px) calc((100vw - 50px) / 3), (min-resolution: 2.5dppx) calc((100vw - 40px) / 3), calc((100vw - 40px) / 2)"
 					width="{{ $photo.smallWidth }}" height="{{ $photo.smallHeight }}"
-					alt="{{ with $photo.caption }}{{ . }}{{ else }}Reisefoto{{ end }}"
+					alt="{{ with $photo.caption }}{{ . }}{{ else }}{{ i18n "travelPhoto" }}{{ end }}"
 					itemprop="thumbnail"
 					decoding="async"
 					{{ if ge $index 3 }}loading="lazy"{{ end }}>
 			</div>
 			{{/* data-size feeds PhotoSwipe the real dimensions, so it neither
 			     guesses 800x600 nor polls naturalWidth every 30ms. */}}
-			<a href="{{ $base }}/full.jpg" itemprop="contentUrl" data-size="{{ $photo.width }}x{{ $photo.height }}" aria-label="{{ with $photo.caption }}{{ . }}{{ else }}Foto{{ end }} vergrößern"></a>
+			<a href="{{ $base }}/full.jpg" itemprop="contentUrl" data-size="{{ $photo.width }}x{{ $photo.height }}" aria-label="{{ i18n "enlarge" ($photo.caption | default (i18n "photo")) }}"></a>
 			{{ with $photo.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
 		</figure>
 	</div>
@@ -80,10 +80,10 @@
 		<div class="pswp__ui pswp__ui--hidden">
 			<div class="pswp__top-bar">
 				<div class="pswp__counter"></div>
-				<button class="pswp__button pswp__button--close" title="Schließen (Esc)"></button>
-				<button class="pswp__button pswp__button--share" title="Teilen"></button>
-				<button class="pswp__button pswp__button--fs" title="Vollbild"></button>
-				<button class="pswp__button pswp__button--zoom" title="Zoom"></button>
+				<button class="pswp__button pswp__button--close" title="{{ i18n "pswpClose" }}"></button>
+				<button class="pswp__button pswp__button--share" title="{{ i18n "pswpShare" }}"></button>
+				<button class="pswp__button pswp__button--fs" title="{{ i18n "pswpFullscreen" }}"></button>
+				<button class="pswp__button pswp__button--zoom" title="{{ i18n "pswpZoom" }}"></button>
 				<div class="pswp__preloader">
 					<div class="pswp__preloader__icn">
 						<div class="pswp__preloader__cut">
@@ -95,8 +95,8 @@
 			<div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
 				<div class="pswp__share-tooltip"></div>
 			</div>
-			<button class="pswp__button pswp__button--arrow--left" title="Zurück (Pfeil links)"></button>
-			<button class="pswp__button pswp__button--arrow--right" title="Weiter (Pfeil rechts)"></button>
+			<button class="pswp__button pswp__button--arrow--left" title="{{ i18n "pswpPrev" }}"></button>
+			<button class="pswp__button pswp__button--arrow--right" title="{{ i18n "pswpNext" }}"></button>
 			<div class="pswp__caption">
 				<div class="pswp__caption__center"></div>
 			</div>

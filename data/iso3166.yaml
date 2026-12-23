@@ -4,256 +4,261 @@
 #   de: German names; the country map matches the `countries` in post
 #       front matter against these, so a name used there that's missing
 #       here (the build warns) is added to this list.
-# From codes.json and langs/de.json of i18n-iso-countries 7.14.0 (MIT);
+#   en: English names, the same for the English site (content.en/). The
+#       first one is what the map shows for a country with no posts, and
+#       what scripts/translate-posts.py writes into `countries`.
+# From codes.json, langs/de.json and langs/en.json of i18n-iso-countries
+# 7.14.0 (MIT), with the short English name moved first where the package
+# leads with the formal one ("Russia", not "Russian Federation");
 # see static/vendor/README.md. Keys quoted, so YAML can't read Norway
 # ("no") as false.
-"ad": {n: "020", f: "🇦🇩", de: ["Andorra"]}
-"ae": {n: "784", f: "🇦🇪", de: ["Vereinigte Arabische Emirate"]}
-"af": {n: "004", f: "🇦🇫", de: ["Afghanistan"]}
-"ag": {n: "028", f: "🇦🇬", de: ["Antigua und Barbuda"]}
-"ai": {n: "660", f: "🇦🇮", de: ["Anguilla"]}
-"al": {n: "008", f: "🇦🇱", de: ["Albanien"]}
-"am": {n: "051", f: "🇦🇲", de: ["Armenien"]}
-"ao": {n: "024", f: "🇦🇴", de: ["Angola"]}
-"aq": {n: "010", f: "🇦🇶", de: ["Antarktis"]}
-"ar": {n: "032", f: "🇦🇷", de: ["Argentinien"]}
-"as": {n: "016", f: "🇦🇸", de: ["Amerikanisch-Samoa"]}
-"at": {n: "040", f: "🇦🇹", de: ["Österreich"]}
-"au": {n: "036", f: "🇦🇺", de: ["Australien"]}
-"aw": {n: "533", f: "🇦🇼", de: ["Aruba"]}
-"ax": {n: "248", f: "🇦🇽", de: ["Åland"]}
-"az": {n: "031", f: "🇦🇿", de: ["Aserbaidschan"]}
-"ba": {n: "070", f: "🇧🇦", de: ["Bosnien und Herzegowina"]}
-"bb": {n: "052", f: "🇧🇧", de: ["Barbados"]}
-"bd": {n: "050", f: "🇧🇩", de: ["Bangladesch"]}
-"be": {n: "056", f: "🇧🇪", de: ["Belgien"]}
-"bf": {n: "854", f: "🇧🇫", de: ["Burkina Faso"]}
-"bg": {n: "100", f: "🇧🇬", de: ["Bulgarien"]}
-"bh": {n: "048", f: "🇧🇭", de: ["Bahrain"]}
-"bi": {n: "108", f: "🇧🇮", de: ["Burundi"]}
-"bj": {n: "204", f: "🇧🇯", de: ["Benin"]}
-"bl": {n: "652", f: "🇧🇱", de: ["Saint-Barthélemy"]}
-"bm": {n: "060", f: "🇧🇲", de: ["Bermuda"]}
-"bn": {n: "096", f: "🇧🇳", de: ["Brunei Darussalam"]}
-"bo": {n: "068", f: "🇧🇴", de: ["Bolivien"]}
-"bq": {n: "535", f: "🇧🇶", de: ["Bonaire"]}
-"br": {n: "076", f: "🇧🇷", de: ["Brasilien"]}
-"bs": {n: "044", f: "🇧🇸", de: ["Bahamas"]}
-"bt": {n: "064", f: "🇧🇹", de: ["Bhutan"]}
-"bv": {n: "074", f: "🇧🇻", de: ["Bouvetinsel"]}
-"bw": {n: "072", f: "🇧🇼", de: ["Botswana"]}
-"by": {n: "112", f: "🇧🇾", de: ["Belarus"]}
-"bz": {n: "084", f: "🇧🇿", de: ["Belize"]}
-"ca": {n: "124", f: "🇨🇦", de: ["Kanada"]}
-"cc": {n: "166", f: "🇨🇨", de: ["Kokosinseln"]}
-"cd": {n: "180", f: "🇨🇩", de: ["Kongo"]}
-"cf": {n: "140", f: "🇨🇫", de: ["Zentralafrikanische Republik"]}
-"cg": {n: "178", f: "🇨🇬", de: ["Republik Kongo"]}
-"ch": {n: "756", f: "🇨🇭", de: ["Schweiz"]}
-"ci": {n: "384", f: "🇨🇮", de: ["Elfenbeinküste"]}
-"ck": {n: "184", f: "🇨🇰", de: ["Cookinseln"]}
-"cl": {n: "152", f: "🇨🇱", de: ["Chile"]}
-"cm": {n: "120", f: "🇨🇲", de: ["Kamerun"]}
-"cn": {n: "156", f: "🇨🇳", de: ["China"]}
-"co": {n: "170", f: "🇨🇴", de: ["Kolumbien"]}
-"cr": {n: "188", f: "🇨🇷", de: ["Costa Rica"]}
-"cu": {n: "192", f: "🇨🇺", de: ["Kuba"]}
-"cv": {n: "132", f: "🇨🇻", de: ["Kap Verde"]}
-"cw": {n: "531", f: "🇨🇼", de: ["Curaçao"]}
-"cx": {n: "162", f: "🇨🇽", de: ["Weihnachtsinsel"]}
-"cy": {n: "196", f: "🇨🇾", de: ["Zypern"]}
-"cz": {n: "203", f: "🇨🇿", de: ["Tschechische Republik", "Tschechien"]}
-"de": {n: "276", f: "🇩🇪", de: ["Deutschland"]}
-"dj": {n: "262", f: "🇩🇯", de: ["Dschibuti"]}
-"dk": {n: "208", f: "🇩🇰", de: ["Dänemark"]}
-"dm": {n: "212", f: "🇩🇲", de: ["Dominica"]}
-"do": {n: "214", f: "🇩🇴", de: ["Dominikanische Republik"]}
-"dz": {n: "012", f: "🇩🇿", de: ["Algerien"]}
-"ec": {n: "218", f: "🇪🇨", de: ["Ecuador"]}
-"ee": {n: "233", f: "🇪🇪", de: ["Estland"]}
-"eg": {n: "818", f: "🇪🇬", de: ["Ägypten"]}
-"eh": {n: "732", f: "🇪🇭", de: ["Westsahara"]}
-"er": {n: "232", f: "🇪🇷", de: ["Eritrea"]}
-"es": {n: "724", f: "🇪🇸", de: ["Spanien"]}
-"et": {n: "231", f: "🇪🇹", de: ["Äthiopien"]}
-"fi": {n: "246", f: "🇫🇮", de: ["Finnland"]}
-"fj": {n: "242", f: "🇫🇯", de: ["Fidschi"]}
-"fk": {n: "238", f: "🇫🇰", de: ["Falklandinseln"]}
-"fm": {n: "583", f: "🇫🇲", de: ["Mikronesien"]}
-"fo": {n: "234", f: "🇫🇴", de: ["Färöer"]}
-"fr": {n: "250", f: "🇫🇷", de: ["Frankreich"]}
-"ga": {n: "266", f: "🇬🇦", de: ["Gabun"]}
-"gb": {n: "826", f: "🇬🇧", de: ["Vereinigtes Königreich", "Großbritannien"]}
-"gd": {n: "308", f: "🇬🇩", de: ["Grenada"]}
-"ge": {n: "268", f: "🇬🇪", de: ["Georgien"]}
-"gf": {n: "254", f: "🇬🇫", de: ["Französisch-Guayana"]}
-"gg": {n: "831", f: "🇬🇬", de: ["Guernsey"]}
-"gh": {n: "288", f: "🇬🇭", de: ["Ghana"]}
-"gi": {n: "292", f: "🇬🇮", de: ["Gibraltar"]}
-"gl": {n: "304", f: "🇬🇱", de: ["Grönland"]}
-"gm": {n: "270", f: "🇬🇲", de: ["Gambia"]}
-"gn": {n: "324", f: "🇬🇳", de: ["Guinea"]}
-"gp": {n: "312", f: "🇬🇵", de: ["Guadeloupe"]}
-"gq": {n: "226", f: "🇬🇶", de: ["Äquatorialguinea"]}
-"gr": {n: "300", f: "🇬🇷", de: ["Griechenland"]}
-"gs": {n: "239", f: "🇬🇸", de: ["Südgeorgien und die Südlichen Sandwichinseln"]}
-"gt": {n: "320", f: "🇬🇹", de: ["Guatemala"]}
-"gu": {n: "316", f: "🇬🇺", de: ["Guam"]}
-"gw": {n: "624", f: "🇬🇼", de: ["Guinea-Bissau"]}
-"gy": {n: "328", f: "🇬🇾", de: ["Guyana"]}
-"hk": {n: "344", f: "🇭🇰", de: ["Hongkong", "Hong Kong"]}
-"hm": {n: "334", f: "🇭🇲", de: ["Heard und McDonaldinseln"]}
-"hn": {n: "340", f: "🇭🇳", de: ["Honduras"]}
-"hr": {n: "191", f: "🇭🇷", de: ["Kroatien"]}
-"ht": {n: "332", f: "🇭🇹", de: ["Haiti"]}
-"hu": {n: "348", f: "🇭🇺", de: ["Ungarn"]}
-"id": {n: "360", f: "🇮🇩", de: ["Indonesien"]}
-"ie": {n: "372", f: "🇮🇪", de: ["Irland"]}
-"il": {n: "376", f: "🇮🇱", de: ["Israel"]}
-"im": {n: "833", f: "🇮🇲", de: ["Insel Man"]}
-"in": {n: "356", f: "🇮🇳", de: ["Indien"]}
-"io": {n: "086", f: "🇮🇴", de: ["Britisches Territorium im Indischen Ozean"]}
-"iq": {n: "368", f: "🇮🇶", de: ["Irak"]}
-"ir": {n: "364", f: "🇮🇷", de: ["Iran"]}
-"is": {n: "352", f: "🇮🇸", de: ["Island"]}
-"it": {n: "380", f: "🇮🇹", de: ["Italien"]}
-"je": {n: "832", f: "🇯🇪", de: ["Jersey"]}
-"jm": {n: "388", f: "🇯🇲", de: ["Jamaika"]}
-"jo": {n: "400", f: "🇯🇴", de: ["Jordanien"]}
-"jp": {n: "392", f: "🇯🇵", de: ["Japan"]}
-"ke": {n: "404", f: "🇰🇪", de: ["Kenia"]}
-"kg": {n: "417", f: "🇰🇬", de: ["Kirgisistan"]}
-"kh": {n: "116", f: "🇰🇭", de: ["Kambodscha"]}
-"ki": {n: "296", f: "🇰🇮", de: ["Kiribati"]}
-"km": {n: "174", f: "🇰🇲", de: ["Komoren"]}
-"kn": {n: "659", f: "🇰🇳", de: ["St. Kitts und Nevis"]}
-"kp": {n: "408", f: "🇰🇵", de: ["Nordkorea"]}
-"kr": {n: "410", f: "🇰🇷", de: ["Südkorea"]}
-"kw": {n: "414", f: "🇰🇼", de: ["Kuwait"]}
-"ky": {n: "136", f: "🇰🇾", de: ["Kaimaninseln"]}
-"kz": {n: "398", f: "🇰🇿", de: ["Kasachstan"]}
-"la": {n: "418", f: "🇱🇦", de: ["Laos"]}
-"lb": {n: "422", f: "🇱🇧", de: ["Libanon"]}
-"lc": {n: "662", f: "🇱🇨", de: ["St. Lucia"]}
-"li": {n: "438", f: "🇱🇮", de: ["Liechtenstein"]}
-"lk": {n: "144", f: "🇱🇰", de: ["Sri Lanka"]}
-"lr": {n: "430", f: "🇱🇷", de: ["Liberia"]}
-"ls": {n: "426", f: "🇱🇸", de: ["Lesotho"]}
-"lt": {n: "440", f: "🇱🇹", de: ["Litauen"]}
-"lu": {n: "442", f: "🇱🇺", de: ["Luxemburg"]}
-"lv": {n: "428", f: "🇱🇻", de: ["Lettland"]}
-"ly": {n: "434", f: "🇱🇾", de: ["Libyen"]}
-"ma": {n: "504", f: "🇲🇦", de: ["Marokko"]}
-"mc": {n: "492", f: "🇲🇨", de: ["Monaco"]}
-"md": {n: "498", f: "🇲🇩", de: ["Moldawien"]}
-"me": {n: "499", f: "🇲🇪", de: ["Montenegro"]}
-"mf": {n: "663", f: "🇲🇫", de: ["Saint-Martin"]}
-"mg": {n: "450", f: "🇲🇬", de: ["Madagaskar"]}
-"mh": {n: "584", f: "🇲🇭", de: ["Marshallinseln"]}
-"mk": {n: "807", f: "🇲🇰", de: ["Nordmazedonien"]}
-"ml": {n: "466", f: "🇲🇱", de: ["Mali"]}
-"mm": {n: "104", f: "🇲🇲", de: ["Myanmar"]}
-"mn": {n: "496", f: "🇲🇳", de: ["Mongolei"]}
-"mo": {n: "446", f: "🇲🇴", de: ["Macao"]}
-"mp": {n: "580", f: "🇲🇵", de: ["Nördliche Marianen"]}
-"mq": {n: "474", f: "🇲🇶", de: ["Martinique"]}
-"mr": {n: "478", f: "🇲🇷", de: ["Mauretanien"]}
-"ms": {n: "500", f: "🇲🇸", de: ["Montserrat"]}
-"mt": {n: "470", f: "🇲🇹", de: ["Malta"]}
-"mu": {n: "480", f: "🇲🇺", de: ["Mauritius"]}
-"mv": {n: "462", f: "🇲🇻", de: ["Malediven"]}
-"mw": {n: "454", f: "🇲🇼", de: ["Malawi"]}
-"mx": {n: "484", f: "🇲🇽", de: ["Mexiko"]}
-"my": {n: "458", f: "🇲🇾", de: ["Malaysia"]}
-"mz": {n: "508", f: "🇲🇿", de: ["Mosambik"]}
-"na": {n: "516", f: "🇳🇦", de: ["Namibia"]}
-"nc": {n: "540", f: "🇳🇨", de: ["Neukaledonien"]}
-"ne": {n: "562", f: "🇳🇪", de: ["Niger"]}
-"nf": {n: "574", f: "🇳🇫", de: ["Norfolkinsel"]}
-"ng": {n: "566", f: "🇳🇬", de: ["Nigeria"]}
-"ni": {n: "558", f: "🇳🇮", de: ["Nicaragua"]}
-"nl": {n: "528", f: "🇳🇱", de: ["Niederlande"]}
-"no": {n: "578", f: "🇳🇴", de: ["Norwegen"]}
-"np": {n: "524", f: "🇳🇵", de: ["Nepal"]}
-"nr": {n: "520", f: "🇳🇷", de: ["Nauru"]}
-"nu": {n: "570", f: "🇳🇺", de: ["Niue"]}
-"nz": {n: "554", f: "🇳🇿", de: ["Neuseeland"]}
-"om": {n: "512", f: "🇴🇲", de: ["Oman"]}
-"pa": {n: "591", f: "🇵🇦", de: ["Panama"]}
-"pe": {n: "604", f: "🇵🇪", de: ["Peru"]}
-"pf": {n: "258", f: "🇵🇫", de: ["Französisch-Polynesien"]}
-"pg": {n: "598", f: "🇵🇬", de: ["Papua-Neuguinea"]}
-"ph": {n: "608", f: "🇵🇭", de: ["Philippinen"]}
-"pk": {n: "586", f: "🇵🇰", de: ["Pakistan"]}
-"pl": {n: "616", f: "🇵🇱", de: ["Polen"]}
-"pm": {n: "666", f: "🇵🇲", de: ["Saint-Pierre und Miquelon"]}
-"pn": {n: "612", f: "🇵🇳", de: ["Pitcairninseln"]}
-"pr": {n: "630", f: "🇵🇷", de: ["Puerto Rico"]}
-"ps": {n: "275", f: "🇵🇸", de: ["Staat Palästina"]}
-"pt": {n: "620", f: "🇵🇹", de: ["Portugal"]}
-"pw": {n: "585", f: "🇵🇼", de: ["Palau"]}
-"py": {n: "600", f: "🇵🇾", de: ["Paraguay"]}
-"qa": {n: "634", f: "🇶🇦", de: ["Katar"]}
-"re": {n: "638", f: "🇷🇪", de: ["Réunion"]}
-"ro": {n: "642", f: "🇷🇴", de: ["Rumänien"]}
-"rs": {n: "688", f: "🇷🇸", de: ["Serbien"]}
-"ru": {n: "643", f: "🇷🇺", de: ["Russische Föderation", "Russland"]}
-"rw": {n: "646", f: "🇷🇼", de: ["Ruanda"]}
-"sa": {n: "682", f: "🇸🇦", de: ["Saudi-Arabien"]}
-"sb": {n: "090", f: "🇸🇧", de: ["Salomonen"]}
-"sc": {n: "690", f: "🇸🇨", de: ["Seychellen"]}
-"sd": {n: "729", f: "🇸🇩", de: ["Sudan"]}
-"se": {n: "752", f: "🇸🇪", de: ["Schweden"]}
-"sg": {n: "702", f: "🇸🇬", de: ["Singapur"]}
-"sh": {n: "654", f: "🇸🇭", de: ["St. Helena"]}
-"si": {n: "705", f: "🇸🇮", de: ["Slowenien"]}
-"sj": {n: "744", f: "🇸🇯", de: ["Svalbard und Jan Mayen"]}
-"sk": {n: "703", f: "🇸🇰", de: ["Slowakei"]}
-"sl": {n: "694", f: "🇸🇱", de: ["Sierra Leone"]}
-"sm": {n: "674", f: "🇸🇲", de: ["San Marino"]}
-"sn": {n: "686", f: "🇸🇳", de: ["Senegal"]}
-"so": {n: "706", f: "🇸🇴", de: ["Somalia"]}
-"sr": {n: "740", f: "🇸🇷", de: ["Suriname"]}
-"ss": {n: "728", f: "🇸🇸", de: ["Südsudan"]}
-"st": {n: "678", f: "🇸🇹", de: ["São Tomé und Príncipe"]}
-"sv": {n: "222", f: "🇸🇻", de: ["El Salvador"]}
-"sx": {n: "534", f: "🇸🇽", de: ["Sint Maarten"]}
-"sy": {n: "760", f: "🇸🇾", de: ["Syrien, Arabische Republik"]}
-"sz": {n: "748", f: "🇸🇿", de: ["Eswatini"]}
-"tc": {n: "796", f: "🇹🇨", de: ["Turks- und Caicosinseln"]}
-"td": {n: "148", f: "🇹🇩", de: ["Tschad"]}
-"tf": {n: "260", f: "🇹🇫", de: ["Französische Süd- und Antarktisgebiete"]}
-"tg": {n: "768", f: "🇹🇬", de: ["Togo"]}
-"th": {n: "764", f: "🇹🇭", de: ["Thailand"]}
-"tj": {n: "762", f: "🇹🇯", de: ["Tadschikistan"]}
-"tk": {n: "772", f: "🇹🇰", de: ["Tokelau"]}
-"tl": {n: "626", f: "🇹🇱", de: ["Osttimor"]}
-"tm": {n: "795", f: "🇹🇲", de: ["Turkmenistan"]}
-"tn": {n: "788", f: "🇹🇳", de: ["Tunesien"]}
-"to": {n: "776", f: "🇹🇴", de: ["Tonga"]}
-"tr": {n: "792", f: "🇹🇷", de: ["Türkei"]}
-"tt": {n: "780", f: "🇹🇹", de: ["Trinidad und Tobago"]}
-"tv": {n: "798", f: "🇹🇻", de: ["Tuvalu"]}
-"tw": {n: "158", f: "🇹🇼", de: ["Taiwan"]}
-"tz": {n: "834", f: "🇹🇿", de: ["Tansania, Vereinigte Republik", "Tansania"]}
-"ua": {n: "804", f: "🇺🇦", de: ["Ukraine"]}
-"ug": {n: "800", f: "🇺🇬", de: ["Uganda"]}
-"um": {n: "581", f: "🇺🇲", de: ["United States Minor Outlying Islands"]}
-"us": {n: "840", f: "🇺🇸", de: ["Vereinigte Staaten von Amerika", "Vereinigte Staaten", "USA"]}
-"uy": {n: "858", f: "🇺🇾", de: ["Uruguay"]}
-"uz": {n: "860", f: "🇺🇿", de: ["Usbekistan"]}
-"va": {n: "336", f: "🇻🇦", de: ["Vatikanstadt"]}
-"vc": {n: "670", f: "🇻🇨", de: ["St. Vincent und die Grenadinen"]}
-"ve": {n: "862", f: "🇻🇪", de: ["Venezuela"]}
-"vg": {n: "092", f: "🇻🇬", de: ["Britische Jungferninseln"]}
-"vi": {n: "850", f: "🇻🇮", de: ["Amerikanische Jungferninseln"]}
-"vn": {n: "704", f: "🇻🇳", de: ["Vietnam"]}
-"vu": {n: "548", f: "🇻🇺", de: ["Vanuatu"]}
-"wf": {n: "876", f: "🇼🇫", de: ["Wallis und Futuna"]}
-"ws": {n: "882", f: "🇼🇸", de: ["Samoa"]}
-"xk": {n: "983", f: "🇽🇰", de: ["Kosovo"]}
-"ye": {n: "887", f: "🇾🇪", de: ["Jemen"]}
-"yt": {n: "175", f: "🇾🇹", de: ["Mayotte"]}
-"za": {n: "710", f: "🇿🇦", de: ["Südafrika"]}
-"zm": {n: "894", f: "🇿🇲", de: ["Sambia"]}
-"zw": {n: "716", f: "🇿🇼", de: ["Simbabwe"]}
+"ad": {n: "020", f: "🇦🇩", de: ["Andorra"], en: ["Andorra"]}
+"ae": {n: "784", f: "🇦🇪", de: ["Vereinigte Arabische Emirate"], en: ["United Arab Emirates", "UAE"]}
+"af": {n: "004", f: "🇦🇫", de: ["Afghanistan"], en: ["Afghanistan"]}
+"ag": {n: "028", f: "🇦🇬", de: ["Antigua und Barbuda"], en: ["Antigua and Barbuda"]}
+"ai": {n: "660", f: "🇦🇮", de: ["Anguilla"], en: ["Anguilla"]}
+"al": {n: "008", f: "🇦🇱", de: ["Albanien"], en: ["Albania"]}
+"am": {n: "051", f: "🇦🇲", de: ["Armenien"], en: ["Armenia"]}
+"ao": {n: "024", f: "🇦🇴", de: ["Angola"], en: ["Angola"]}
+"aq": {n: "010", f: "🇦🇶", de: ["Antarktis"], en: ["Antarctica"]}
+"ar": {n: "032", f: "🇦🇷", de: ["Argentinien"], en: ["Argentina"]}
+"as": {n: "016", f: "🇦🇸", de: ["Amerikanisch-Samoa"], en: ["American Samoa"]}
+"at": {n: "040", f: "🇦🇹", de: ["Österreich"], en: ["Austria"]}
+"au": {n: "036", f: "🇦🇺", de: ["Australien"], en: ["Australia"]}
+"aw": {n: "533", f: "🇦🇼", de: ["Aruba"], en: ["Aruba"]}
+"ax": {n: "248", f: "🇦🇽", de: ["Åland"], en: ["Åland Islands", "Aland Islands"]}
+"az": {n: "031", f: "🇦🇿", de: ["Aserbaidschan"], en: ["Azerbaijan"]}
+"ba": {n: "070", f: "🇧🇦", de: ["Bosnien und Herzegowina"], en: ["Bosnia and Herzegovina"]}
+"bb": {n: "052", f: "🇧🇧", de: ["Barbados"], en: ["Barbados"]}
+"bd": {n: "050", f: "🇧🇩", de: ["Bangladesch"], en: ["Bangladesh"]}
+"be": {n: "056", f: "🇧🇪", de: ["Belgien"], en: ["Belgium"]}
+"bf": {n: "854", f: "🇧🇫", de: ["Burkina Faso"], en: ["Burkina Faso"]}
+"bg": {n: "100", f: "🇧🇬", de: ["Bulgarien"], en: ["Bulgaria"]}
+"bh": {n: "048", f: "🇧🇭", de: ["Bahrain"], en: ["Bahrain"]}
+"bi": {n: "108", f: "🇧🇮", de: ["Burundi"], en: ["Burundi"]}
+"bj": {n: "204", f: "🇧🇯", de: ["Benin"], en: ["Benin"]}
+"bl": {n: "652", f: "🇧🇱", de: ["Saint-Barthélemy"], en: ["Saint Barthélemy"]}
+"bm": {n: "060", f: "🇧🇲", de: ["Bermuda"], en: ["Bermuda"]}
+"bn": {n: "096", f: "🇧🇳", de: ["Brunei Darussalam"], en: ["Brunei", "Brunei Darussalam"]}
+"bo": {n: "068", f: "🇧🇴", de: ["Bolivien"], en: ["Bolivia"]}
+"bq": {n: "535", f: "🇧🇶", de: ["Bonaire"], en: ["Bonaire, Sint Eustatius and Saba"]}
+"br": {n: "076", f: "🇧🇷", de: ["Brasilien"], en: ["Brazil"]}
+"bs": {n: "044", f: "🇧🇸", de: ["Bahamas"], en: ["Bahamas"]}
+"bt": {n: "064", f: "🇧🇹", de: ["Bhutan"], en: ["Bhutan"]}
+"bv": {n: "074", f: "🇧🇻", de: ["Bouvetinsel"], en: ["Bouvet Island"]}
+"bw": {n: "072", f: "🇧🇼", de: ["Botswana"], en: ["Botswana"]}
+"by": {n: "112", f: "🇧🇾", de: ["Belarus"], en: ["Belarus"]}
+"bz": {n: "084", f: "🇧🇿", de: ["Belize"], en: ["Belize"]}
+"ca": {n: "124", f: "🇨🇦", de: ["Kanada"], en: ["Canada"]}
+"cc": {n: "166", f: "🇨🇨", de: ["Kokosinseln"], en: ["Cocos (Keeling) Islands"]}
+"cd": {n: "180", f: "🇨🇩", de: ["Kongo"], en: ["Democratic Republic of the Congo", "Congo"]}
+"cf": {n: "140", f: "🇨🇫", de: ["Zentralafrikanische Republik"], en: ["Central African Republic"]}
+"cg": {n: "178", f: "🇨🇬", de: ["Republik Kongo"], en: ["Republic of the Congo", "Congo"]}
+"ch": {n: "756", f: "🇨🇭", de: ["Schweiz"], en: ["Switzerland"]}
+"ci": {n: "384", f: "🇨🇮", de: ["Elfenbeinküste"], en: ["Cote d'Ivoire", "Côte d'Ivoire", "Ivory Coast"]}
+"ck": {n: "184", f: "🇨🇰", de: ["Cookinseln"], en: ["Cook Islands"]}
+"cl": {n: "152", f: "🇨🇱", de: ["Chile"], en: ["Chile"]}
+"cm": {n: "120", f: "🇨🇲", de: ["Kamerun"], en: ["Cameroon"]}
+"cn": {n: "156", f: "🇨🇳", de: ["China"], en: ["China", "People's Republic of China"]}
+"co": {n: "170", f: "🇨🇴", de: ["Kolumbien"], en: ["Colombia"]}
+"cr": {n: "188", f: "🇨🇷", de: ["Costa Rica"], en: ["Costa Rica"]}
+"cu": {n: "192", f: "🇨🇺", de: ["Kuba"], en: ["Cuba"]}
+"cv": {n: "132", f: "🇨🇻", de: ["Kap Verde"], en: ["Cape Verde"]}
+"cw": {n: "531", f: "🇨🇼", de: ["Curaçao"], en: ["Curaçao"]}
+"cx": {n: "162", f: "🇨🇽", de: ["Weihnachtsinsel"], en: ["Christmas Island"]}
+"cy": {n: "196", f: "🇨🇾", de: ["Zypern"], en: ["Cyprus"]}
+"cz": {n: "203", f: "🇨🇿", de: ["Tschechische Republik", "Tschechien"], en: ["Czechia", "Czech Republic"]}
+"de": {n: "276", f: "🇩🇪", de: ["Deutschland"], en: ["Germany"]}
+"dj": {n: "262", f: "🇩🇯", de: ["Dschibuti"], en: ["Djibouti"]}
+"dk": {n: "208", f: "🇩🇰", de: ["Dänemark"], en: ["Denmark"]}
+"dm": {n: "212", f: "🇩🇲", de: ["Dominica"], en: ["Dominica"]}
+"do": {n: "214", f: "🇩🇴", de: ["Dominikanische Republik"], en: ["Dominican Republic"]}
+"dz": {n: "012", f: "🇩🇿", de: ["Algerien"], en: ["Algeria"]}
+"ec": {n: "218", f: "🇪🇨", de: ["Ecuador"], en: ["Ecuador"]}
+"ee": {n: "233", f: "🇪🇪", de: ["Estland"], en: ["Estonia"]}
+"eg": {n: "818", f: "🇪🇬", de: ["Ägypten"], en: ["Egypt"]}
+"eh": {n: "732", f: "🇪🇭", de: ["Westsahara"], en: ["Western Sahara"]}
+"er": {n: "232", f: "🇪🇷", de: ["Eritrea"], en: ["Eritrea"]}
+"es": {n: "724", f: "🇪🇸", de: ["Spanien"], en: ["Spain"]}
+"et": {n: "231", f: "🇪🇹", de: ["Äthiopien"], en: ["Ethiopia"]}
+"fi": {n: "246", f: "🇫🇮", de: ["Finnland"], en: ["Finland"]}
+"fj": {n: "242", f: "🇫🇯", de: ["Fidschi"], en: ["Fiji"]}
+"fk": {n: "238", f: "🇫🇰", de: ["Falklandinseln"], en: ["Falkland Islands (Malvinas)"]}
+"fm": {n: "583", f: "🇫🇲", de: ["Mikronesien"], en: ["Micronesia", "Micronesia, Federated States of"]}
+"fo": {n: "234", f: "🇫🇴", de: ["Färöer"], en: ["Faroe Islands"]}
+"fr": {n: "250", f: "🇫🇷", de: ["Frankreich"], en: ["France"]}
+"ga": {n: "266", f: "🇬🇦", de: ["Gabun"], en: ["Gabon"]}
+"gb": {n: "826", f: "🇬🇧", de: ["Vereinigtes Königreich", "Großbritannien"], en: ["United Kingdom", "UK", "Great Britain"]}
+"gd": {n: "308", f: "🇬🇩", de: ["Grenada"], en: ["Grenada"]}
+"ge": {n: "268", f: "🇬🇪", de: ["Georgien"], en: ["Georgia"]}
+"gf": {n: "254", f: "🇬🇫", de: ["Französisch-Guayana"], en: ["French Guiana"]}
+"gg": {n: "831", f: "🇬🇬", de: ["Guernsey"], en: ["Guernsey"]}
+"gh": {n: "288", f: "🇬🇭", de: ["Ghana"], en: ["Ghana"]}
+"gi": {n: "292", f: "🇬🇮", de: ["Gibraltar"], en: ["Gibraltar"]}
+"gl": {n: "304", f: "🇬🇱", de: ["Grönland"], en: ["Greenland"]}
+"gm": {n: "270", f: "🇬🇲", de: ["Gambia"], en: ["Gambia", "Republic of The Gambia", "The Gambia"]}
+"gn": {n: "324", f: "🇬🇳", de: ["Guinea"], en: ["Guinea"]}
+"gp": {n: "312", f: "🇬🇵", de: ["Guadeloupe"], en: ["Guadeloupe"]}
+"gq": {n: "226", f: "🇬🇶", de: ["Äquatorialguinea"], en: ["Equatorial Guinea"]}
+"gr": {n: "300", f: "🇬🇷", de: ["Griechenland"], en: ["Greece"]}
+"gs": {n: "239", f: "🇬🇸", de: ["Südgeorgien und die Südlichen Sandwichinseln"], en: ["South Georgia and the South Sandwich Islands"]}
+"gt": {n: "320", f: "🇬🇹", de: ["Guatemala"], en: ["Guatemala"]}
+"gu": {n: "316", f: "🇬🇺", de: ["Guam"], en: ["Guam"]}
+"gw": {n: "624", f: "🇬🇼", de: ["Guinea-Bissau"], en: ["Guinea-Bissau"]}
+"gy": {n: "328", f: "🇬🇾", de: ["Guyana"], en: ["Guyana"]}
+"hk": {n: "344", f: "🇭🇰", de: ["Hongkong", "Hong Kong"], en: ["Hong Kong"]}
+"hm": {n: "334", f: "🇭🇲", de: ["Heard und McDonaldinseln"], en: ["Heard Island and McDonald Islands"]}
+"hn": {n: "340", f: "🇭🇳", de: ["Honduras"], en: ["Honduras"]}
+"hr": {n: "191", f: "🇭🇷", de: ["Kroatien"], en: ["Croatia"]}
+"ht": {n: "332", f: "🇭🇹", de: ["Haiti"], en: ["Haiti"]}
+"hu": {n: "348", f: "🇭🇺", de: ["Ungarn"], en: ["Hungary"]}
+"id": {n: "360", f: "🇮🇩", de: ["Indonesien"], en: ["Indonesia"]}
+"ie": {n: "372", f: "🇮🇪", de: ["Irland"], en: ["Ireland"]}
+"il": {n: "376", f: "🇮🇱", de: ["Israel"], en: ["Israel"]}
+"im": {n: "833", f: "🇮🇲", de: ["Insel Man"], en: ["Isle of Man"]}
+"in": {n: "356", f: "🇮🇳", de: ["Indien"], en: ["India"]}
+"io": {n: "086", f: "🇮🇴", de: ["Britisches Territorium im Indischen Ozean"], en: ["British Indian Ocean Territory"]}
+"iq": {n: "368", f: "🇮🇶", de: ["Irak"], en: ["Iraq"]}
+"ir": {n: "364", f: "🇮🇷", de: ["Iran"], en: ["Iran", "Islamic Republic of Iran"]}
+"is": {n: "352", f: "🇮🇸", de: ["Island"], en: ["Iceland"]}
+"it": {n: "380", f: "🇮🇹", de: ["Italien"], en: ["Italy"]}
+"je": {n: "832", f: "🇯🇪", de: ["Jersey"], en: ["Jersey"]}
+"jm": {n: "388", f: "🇯🇲", de: ["Jamaika"], en: ["Jamaica"]}
+"jo": {n: "400", f: "🇯🇴", de: ["Jordanien"], en: ["Jordan"]}
+"jp": {n: "392", f: "🇯🇵", de: ["Japan"], en: ["Japan"]}
+"ke": {n: "404", f: "🇰🇪", de: ["Kenia"], en: ["Kenya"]}
+"kg": {n: "417", f: "🇰🇬", de: ["Kirgisistan"], en: ["Kyrgyzstan"]}
+"kh": {n: "116", f: "🇰🇭", de: ["Kambodscha"], en: ["Cambodia"]}
+"ki": {n: "296", f: "🇰🇮", de: ["Kiribati"], en: ["Kiribati"]}
+"km": {n: "174", f: "🇰🇲", de: ["Komoren"], en: ["Comoros"]}
+"kn": {n: "659", f: "🇰🇳", de: ["St. Kitts und Nevis"], en: ["Saint Kitts and Nevis"]}
+"kp": {n: "408", f: "🇰🇵", de: ["Nordkorea"], en: ["North Korea"]}
+"kr": {n: "410", f: "🇰🇷", de: ["Südkorea"], en: ["South Korea", "Korea, Republic of", "Republic of Korea"]}
+"kw": {n: "414", f: "🇰🇼", de: ["Kuwait"], en: ["Kuwait"]}
+"ky": {n: "136", f: "🇰🇾", de: ["Kaimaninseln"], en: ["Cayman Islands"]}
+"kz": {n: "398", f: "🇰🇿", de: ["Kasachstan"], en: ["Kazakhstan"]}
+"la": {n: "418", f: "🇱🇦", de: ["Laos"], en: ["Laos", "Lao People's Democratic Republic"]}
+"lb": {n: "422", f: "🇱🇧", de: ["Libanon"], en: ["Lebanon"]}
+"lc": {n: "662", f: "🇱🇨", de: ["St. Lucia"], en: ["Saint Lucia"]}
+"li": {n: "438", f: "🇱🇮", de: ["Liechtenstein"], en: ["Liechtenstein"]}
+"lk": {n: "144", f: "🇱🇰", de: ["Sri Lanka"], en: ["Sri Lanka"]}
+"lr": {n: "430", f: "🇱🇷", de: ["Liberia"], en: ["Liberia"]}
+"ls": {n: "426", f: "🇱🇸", de: ["Lesotho"], en: ["Lesotho"]}
+"lt": {n: "440", f: "🇱🇹", de: ["Litauen"], en: ["Lithuania"]}
+"lu": {n: "442", f: "🇱🇺", de: ["Luxemburg"], en: ["Luxembourg"]}
+"lv": {n: "428", f: "🇱🇻", de: ["Lettland"], en: ["Latvia"]}
+"ly": {n: "434", f: "🇱🇾", de: ["Libyen"], en: ["Libya"]}
+"ma": {n: "504", f: "🇲🇦", de: ["Marokko"], en: ["Morocco"]}
+"mc": {n: "492", f: "🇲🇨", de: ["Monaco"], en: ["Monaco"]}
+"md": {n: "498", f: "🇲🇩", de: ["Moldawien"], en: ["Moldova", "Moldova, Republic of"]}
+"me": {n: "499", f: "🇲🇪", de: ["Montenegro"], en: ["Montenegro"]}
+"mf": {n: "663", f: "🇲🇫", de: ["Saint-Martin"], en: ["Saint Martin (French part)"]}
+"mg": {n: "450", f: "🇲🇬", de: ["Madagaskar"], en: ["Madagascar"]}
+"mh": {n: "584", f: "🇲🇭", de: ["Marshallinseln"], en: ["Marshall Islands"]}
+"mk": {n: "807", f: "🇲🇰", de: ["Nordmazedonien"], en: ["North Macedonia", "The Republic of North Macedonia"]}
+"ml": {n: "466", f: "🇲🇱", de: ["Mali"], en: ["Mali"]}
+"mm": {n: "104", f: "🇲🇲", de: ["Myanmar"], en: ["Myanmar"]}
+"mn": {n: "496", f: "🇲🇳", de: ["Mongolei"], en: ["Mongolia"]}
+"mo": {n: "446", f: "🇲🇴", de: ["Macao"], en: ["Macao"]}
+"mp": {n: "580", f: "🇲🇵", de: ["Nördliche Marianen"], en: ["Northern Mariana Islands"]}
+"mq": {n: "474", f: "🇲🇶", de: ["Martinique"], en: ["Martinique"]}
+"mr": {n: "478", f: "🇲🇷", de: ["Mauretanien"], en: ["Mauritania"]}
+"ms": {n: "500", f: "🇲🇸", de: ["Montserrat"], en: ["Montserrat"]}
+"mt": {n: "470", f: "🇲🇹", de: ["Malta"], en: ["Malta"]}
+"mu": {n: "480", f: "🇲🇺", de: ["Mauritius"], en: ["Mauritius"]}
+"mv": {n: "462", f: "🇲🇻", de: ["Malediven"], en: ["Maldives"]}
+"mw": {n: "454", f: "🇲🇼", de: ["Malawi"], en: ["Malawi"]}
+"mx": {n: "484", f: "🇲🇽", de: ["Mexiko"], en: ["Mexico"]}
+"my": {n: "458", f: "🇲🇾", de: ["Malaysia"], en: ["Malaysia"]}
+"mz": {n: "508", f: "🇲🇿", de: ["Mosambik"], en: ["Mozambique"]}
+"na": {n: "516", f: "🇳🇦", de: ["Namibia"], en: ["Namibia"]}
+"nc": {n: "540", f: "🇳🇨", de: ["Neukaledonien"], en: ["New Caledonia"]}
+"ne": {n: "562", f: "🇳🇪", de: ["Niger"], en: ["Niger"]}
+"nf": {n: "574", f: "🇳🇫", de: ["Norfolkinsel"], en: ["Norfolk Island"]}
+"ng": {n: "566", f: "🇳🇬", de: ["Nigeria"], en: ["Nigeria"]}
+"ni": {n: "558", f: "🇳🇮", de: ["Nicaragua"], en: ["Nicaragua"]}
+"nl": {n: "528", f: "🇳🇱", de: ["Niederlande"], en: ["Netherlands", "The Netherlands", "Netherlands (Kingdom of the)"]}
+"no": {n: "578", f: "🇳🇴", de: ["Norwegen"], en: ["Norway"]}
+"np": {n: "524", f: "🇳🇵", de: ["Nepal"], en: ["Nepal"]}
+"nr": {n: "520", f: "🇳🇷", de: ["Nauru"], en: ["Nauru"]}
+"nu": {n: "570", f: "🇳🇺", de: ["Niue"], en: ["Niue"]}
+"nz": {n: "554", f: "🇳🇿", de: ["Neuseeland"], en: ["New Zealand"]}
+"om": {n: "512", f: "🇴🇲", de: ["Oman"], en: ["Oman"]}
+"pa": {n: "591", f: "🇵🇦", de: ["Panama"], en: ["Panama"]}
+"pe": {n: "604", f: "🇵🇪", de: ["Peru"], en: ["Peru"]}
+"pf": {n: "258", f: "🇵🇫", de: ["Französisch-Polynesien"], en: ["French Polynesia"]}
+"pg": {n: "598", f: "🇵🇬", de: ["Papua-Neuguinea"], en: ["Papua New Guinea"]}
+"ph": {n: "608", f: "🇵🇭", de: ["Philippinen"], en: ["Philippines"]}
+"pk": {n: "586", f: "🇵🇰", de: ["Pakistan"], en: ["Pakistan"]}
+"pl": {n: "616", f: "🇵🇱", de: ["Polen"], en: ["Poland"]}
+"pm": {n: "666", f: "🇵🇲", de: ["Saint-Pierre und Miquelon"], en: ["Saint Pierre and Miquelon"]}
+"pn": {n: "612", f: "🇵🇳", de: ["Pitcairninseln"], en: ["Pitcairn", "Pitcairn Islands"]}
+"pr": {n: "630", f: "🇵🇷", de: ["Puerto Rico"], en: ["Puerto Rico"]}
+"ps": {n: "275", f: "🇵🇸", de: ["Staat Palästina"], en: ["Palestine", "State of Palestine"]}
+"pt": {n: "620", f: "🇵🇹", de: ["Portugal"], en: ["Portugal"]}
+"pw": {n: "585", f: "🇵🇼", de: ["Palau"], en: ["Palau"]}
+"py": {n: "600", f: "🇵🇾", de: ["Paraguay"], en: ["Paraguay"]}
+"qa": {n: "634", f: "🇶🇦", de: ["Katar"], en: ["Qatar"]}
+"re": {n: "638", f: "🇷🇪", de: ["Réunion"], en: ["Reunion"]}
+"ro": {n: "642", f: "🇷🇴", de: ["Rumänien"], en: ["Romania"]}
+"rs": {n: "688", f: "🇷🇸", de: ["Serbien"], en: ["Serbia"]}
+"ru": {n: "643", f: "🇷🇺", de: ["Russische Föderation", "Russland"], en: ["Russia", "Russian Federation"]}
+"rw": {n: "646", f: "🇷🇼", de: ["Ruanda"], en: ["Rwanda"]}
+"sa": {n: "682", f: "🇸🇦", de: ["Saudi-Arabien"], en: ["Saudi Arabia"]}
+"sb": {n: "090", f: "🇸🇧", de: ["Salomonen"], en: ["Solomon Islands"]}
+"sc": {n: "690", f: "🇸🇨", de: ["Seychellen"], en: ["Seychelles"]}
+"sd": {n: "729", f: "🇸🇩", de: ["Sudan"], en: ["Sudan"]}
+"se": {n: "752", f: "🇸🇪", de: ["Schweden"], en: ["Sweden"]}
+"sg": {n: "702", f: "🇸🇬", de: ["Singapur"], en: ["Singapore"]}
+"sh": {n: "654", f: "🇸🇭", de: ["St. Helena"], en: ["Saint Helena"]}
+"si": {n: "705", f: "🇸🇮", de: ["Slowenien"], en: ["Slovenia"]}
+"sj": {n: "744", f: "🇸🇯", de: ["Svalbard und Jan Mayen"], en: ["Svalbard and Jan Mayen"]}
+"sk": {n: "703", f: "🇸🇰", de: ["Slowakei"], en: ["Slovakia"]}
+"sl": {n: "694", f: "🇸🇱", de: ["Sierra Leone"], en: ["Sierra Leone"]}
+"sm": {n: "674", f: "🇸🇲", de: ["San Marino"], en: ["San Marino"]}
+"sn": {n: "686", f: "🇸🇳", de: ["Senegal"], en: ["Senegal"]}
+"so": {n: "706", f: "🇸🇴", de: ["Somalia"], en: ["Somalia"]}
+"sr": {n: "740", f: "🇸🇷", de: ["Suriname"], en: ["Suriname"]}
+"ss": {n: "728", f: "🇸🇸", de: ["Südsudan"], en: ["South Sudan"]}
+"st": {n: "678", f: "🇸🇹", de: ["São Tomé und Príncipe"], en: ["Sao Tome and Principe"]}
+"sv": {n: "222", f: "🇸🇻", de: ["El Salvador"], en: ["El Salvador"]}
+"sx": {n: "534", f: "🇸🇽", de: ["Sint Maarten"], en: ["Sint Maarten (Dutch part)"]}
+"sy": {n: "760", f: "🇸🇾", de: ["Syrien, Arabische Republik"], en: ["Syria", "Syrian Arab Republic"]}
+"sz": {n: "748", f: "🇸🇿", de: ["Eswatini"], en: ["Eswatini"]}
+"tc": {n: "796", f: "🇹🇨", de: ["Turks- und Caicosinseln"], en: ["Turks and Caicos Islands"]}
+"td": {n: "148", f: "🇹🇩", de: ["Tschad"], en: ["Chad"]}
+"tf": {n: "260", f: "🇹🇫", de: ["Französische Süd- und Antarktisgebiete"], en: ["French Southern Territories"]}
+"tg": {n: "768", f: "🇹🇬", de: ["Togo"], en: ["Togo"]}
+"th": {n: "764", f: "🇹🇭", de: ["Thailand"], en: ["Thailand"]}
+"tj": {n: "762", f: "🇹🇯", de: ["Tadschikistan"], en: ["Tajikistan"]}
+"tk": {n: "772", f: "🇹🇰", de: ["Tokelau"], en: ["Tokelau"]}
+"tl": {n: "626", f: "🇹🇱", de: ["Osttimor"], en: ["Timor-Leste"]}
+"tm": {n: "795", f: "🇹🇲", de: ["Turkmenistan"], en: ["Turkmenistan"]}
+"tn": {n: "788", f: "🇹🇳", de: ["Tunesien"], en: ["Tunisia"]}
+"to": {n: "776", f: "🇹🇴", de: ["Tonga"], en: ["Tonga"]}
+"tr": {n: "792", f: "🇹🇷", de: ["Türkei"], en: ["Türkiye", "Turkey"]}
+"tt": {n: "780", f: "🇹🇹", de: ["Trinidad und Tobago"], en: ["Trinidad and Tobago"]}
+"tv": {n: "798", f: "🇹🇻", de: ["Tuvalu"], en: ["Tuvalu"]}
+"tw": {n: "158", f: "🇹🇼", de: ["Taiwan"], en: ["Taiwan", "Taiwan, Province of China"]}
+"tz": {n: "834", f: "🇹🇿", de: ["Tansania, Vereinigte Republik", "Tansania"], en: ["Tanzania", "United Republic of Tanzania"]}
+"ua": {n: "804", f: "🇺🇦", de: ["Ukraine"], en: ["Ukraine"]}
+"ug": {n: "800", f: "🇺🇬", de: ["Uganda"], en: ["Uganda"]}
+"um": {n: "581", f: "🇺🇲", de: ["United States Minor Outlying Islands"], en: ["United States Minor Outlying Islands"]}
+"us": {n: "840", f: "🇺🇸", de: ["Vereinigte Staaten von Amerika", "Vereinigte Staaten", "USA"], en: ["USA", "United States of America", "United States", "U.S.A.", "US", "U.S."]}
+"uy": {n: "858", f: "🇺🇾", de: ["Uruguay"], en: ["Uruguay"]}
+"uz": {n: "860", f: "🇺🇿", de: ["Usbekistan"], en: ["Uzbekistan"]}
+"va": {n: "336", f: "🇻🇦", de: ["Vatikanstadt"], en: ["Vatican City", "Holy See (Vatican City State)"]}
+"vc": {n: "670", f: "🇻🇨", de: ["St. Vincent und die Grenadinen"], en: ["Saint Vincent and the Grenadines"]}
+"ve": {n: "862", f: "🇻🇪", de: ["Venezuela"], en: ["Venezuela"]}
+"vg": {n: "092", f: "🇻🇬", de: ["Britische Jungferninseln"], en: ["British Virgin Islands", "Virgin Islands, British"]}
+"vi": {n: "850", f: "🇻🇮", de: ["Amerikanische Jungferninseln"], en: ["U.S. Virgin Islands", "Virgin Islands, U.S."]}
+"vn": {n: "704", f: "🇻🇳", de: ["Vietnam"], en: ["Vietnam"]}
+"vu": {n: "548", f: "🇻🇺", de: ["Vanuatu"], en: ["Vanuatu"]}
+"wf": {n: "876", f: "🇼🇫", de: ["Wallis und Futuna"], en: ["Wallis and Futuna"]}
+"ws": {n: "882", f: "🇼🇸", de: ["Samoa"], en: ["Samoa"]}
+"xk": {n: "983", f: "🇽🇰", de: ["Kosovo"], en: ["Kosovo"]}
+"ye": {n: "887", f: "🇾🇪", de: ["Jemen"], en: ["Yemen"]}
+"yt": {n: "175", f: "🇾🇹", de: ["Mayotte"], en: ["Mayotte"]}
+"za": {n: "710", f: "🇿🇦", de: ["Südafrika"], en: ["South Africa"]}
+"zm": {n: "894", f: "🇿🇲", de: ["Sambia"], en: ["Zambia"]}
+"zw": {n: "716", f: "🇿🇼", de: ["Simbabwe"], en: ["Zimbabwe"]}

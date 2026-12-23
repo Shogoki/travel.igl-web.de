@@ -1,0 +1,65 @@
+# UI strings of the English site; same keys as i18n/de.toml.
+
+hereNow = "We are here right now"
+postedBy = "posted by {{ .author }} on {{ .date }}"
+prevPost = "previous post"
+nextPost = "next post"
+comments = "Comments"
+allPosts = "All posts"
+countries = "Countries"
+map = "Map"
+# Pager; "Posts" is separate so phones can leave it out.
+newer = "Newer"
+older = "Older"
+postsWord = "posts"
+page = "Page"
+pageOf = "of"
+pages = "Pages"
+pagesTop = "Pages (top)"
+readMore = "Read more"
+readPost = "Read {{ . }}"
+termDescription = "All posts from {{ .term }} – {{ .site }}"
+language = "Language"
+email = "Email"
+rssFeed = "RSS feed"
+
+
+machineTranslated = "Machine-translated from the {{ .link }}."
+original = "German original"
+
+# Gallery and PhotoSwipe
+travelPhoto = "Travel photo"
+photo = "Photo"
+enlarge = "Enlarge {{ . }}"
+pswpClose = "Close (Esc)"
+pswpShare = "Share"
+pswpFullscreen = "Full screen"
+pswpZoom = "Zoom"
+pswpPrev = "Previous (arrow left)"
+pswpNext = "Next (arrow right)"
+
+# Route map
+chooseTrip = "Choose a trip"
+routeNoscript = "The map needs JavaScript — the whole route is also in the list below."
+legend = "Legend"
+legendFlight = "Flight"
+legendBoat = "Boat/ferry"
+legendLand = "Bus, train, car"
+byFlug = "Flight"
+byBus = "Bus"
+byZug = "Train"
+byAuto = "Car"
+byBoot = "Boat"
+byFuss = "On foot"
+since = "since"
+allTrips = "All"
+mapAttribution = "Map"
+
+# Country map
+countryNoscript = "The map needs JavaScript — all countries are also in the list below."
+noPostsYet = "no posts yet"
+
+# A table, so it goes last: every key after it would belong to it.
+[posts]
+one = "{{ .Count }} post"
+other = "{{ .Count }} posts"
