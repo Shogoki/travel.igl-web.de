@@ -1,11 +1,36 @@
 baseURL = 'https://travel.igl-web.de/'
-# German site. locale drives <html lang> and Hugo's own date formatting
-# (time.Format ":date_full" → "Mittwoch, 3. Juli 2024"); it replaces the
-# deprecated languageCode.
+# German site with a machine-translated English version (see CLAUDE.md,
+# "English version"). German stays at the root, so no German URL changed;
+# English is under /en/. Each language's locale drives <html lang> and
+# Hugo's own date formatting (time.Format ":date_full" → "Mittwoch, 3. Juli
+# 2024" / "Wednesday, 3 July 2024"); it replaces the deprecated languageCode.
 defaultContentLanguage = 'de'
-locale = 'de-DE'
+defaultContentLanguageInSubdir = false
 title = 'Crocs around the world'
 theme = "hugo-theme-cleanwhite"
+
+# A translation is the file at the same path in the other content
+# directory (content/post/x.md ↔ content.en/post/x.md); Hugo links the two
+# by that path, for the language switcher and hreflang.
+[languages]
+  [languages.de]
+    weight = 1
+    label = 'Deutsch'
+    locale = 'de-DE'
+    contentDir = 'content'
+  [languages.en]
+    weight = 2
+    label = 'English'
+    locale = 'en-GB'
+    contentDir = 'content.en'
+    # Merged over [params] below: only what differs in English.
+    [languages.en.params]
+      SEOTitle = "Igl Travel - Crocs around the world"
+      description = "Travel blog by Kerstin and Sven: stories and photos from our travels through South America, Asia, Australia and beyond."
+      title_404 = "Page not found"
+      [[languages.en.params.addtional_menus]]
+        title = "Our route"
+        href = "/unsere-route/"
 
 [taxonomies]
   category = "categories"
@@ -31,7 +56,7 @@ home = ["HTML", "RSS"]
   title_404 = "Seite nicht gefunden"
   omit_categories = true
 
-  custom_css = ["css/custom-nav.css", "css/gallery.css", "css/footer.css", "css/post-list.css", "css/header.css"]
+  custom_css = ["css/custom-nav.css", "css/gallery.css", "css/footer.css", "css/post-list.css", "css/header.css", "css/translation.css"]
 
   # Footer icons exist for: email, twitter, instagram, facebook, mastodon,
   # github, rss (see layouts/partials/footer.html).
@@ -64,7 +89,6 @@ home = ["HTML", "RSS"]
     data_emit_metadata="0"
     data_input_position="top"
     data_theme="light"
-    data_lang="de"
     crossorigin="anonymous"
 
 # Hugo keeps remotely fetched resources forever by default, so a local build

@@ -5,22 +5,38 @@
   This used to be Cusdis's hosted service, which went down (cusdis.com
   answers 521) and took every comment section with it. giscus only depends
   on GitHub, which this site is already built and hosted on.
+
+  A translation shares the thread of its original: giscus's "pathname"
+  mapping uses the path without its leading slash, so pinning the term to
+  the original's path finds the same Discussion. Comments stay in one place,
+  in whatever language they are written.
 */}}
+{{ $mapping := site.Params.giscus.data_mapping }}
+{{ $term := "" }}
+{{ if and (eq $mapping "pathname") (ne site.Language.Lang hugo.Sites.Default.Language.Lang) }}
+  {{ with index (where .Translations "Language.Lang" hugo.Sites.Default.Language.Lang) 0 }}
+    {{ $mapping = "specific" }}
+    {{ $term = strings.TrimPrefix "/" .RelPermalink }}
+  {{ end }}
+{{ end }}
 {{ with site.Params.giscus }}
 <div id="comments">
-<h4>Kommentare:</h4>
+<h4>{{ i18n "comments" }}:</h4>
 <script src="https://giscus.app/client.js"
         data-repo="{{ .data_repo }}"
         data-repo-id="{{ .data_repo_id }}"
         data-category="{{ .data_category }}"
         data-category-id="{{ .data_category_id }}"
-        data-mapping="{{ .data_mapping }}"
+        data-mapping="{{ $mapping }}"
+        {{- with $term }}
+        data-term="{{ . }}"
+        {{- end }}
         data-strict="{{ .data_strict }}"
         data-reactions-enabled="{{ .data_reactions_enabled }}"
         data-emit-metadata="{{ .data_emit_metadata }}"
         data-input-position="{{ .data_input_position }}"
         data-theme="{{ .data_theme }}"
-        data-lang="{{ .data_lang }}"
+        data-lang="{{ site.Language.Lang }}"
         data-loading="lazy"
         crossorigin="{{ .crossorigin }}"
         async>

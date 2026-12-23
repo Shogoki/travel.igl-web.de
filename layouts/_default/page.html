@@ -59,14 +59,7 @@
                                 {{ end }}
                             {{ end }}
                         {{ else }}
-                            geposted von 
-                            {{ if .Params.author }}
-                                {{ .Params.author }}
-                            {{ else }}
-                                    {{ .Site.Title }}
-                            {{ end }} 
-                            am 
-                            {{ .Date | time.Format ":date_full" }}
+                            {{ i18n "postedBy" (dict "author" (.Params.author | default .Site.Title) "date" (.Date | time.Format ":date_full")) }}
                             {{ if .Site.Params.page_view_conter }}
                                 {{ partial "page_view_counter.html" . }}
                             {{ end }}
@@ -91,6 +84,14 @@
                 col-md-10 col-md-offset-1
                 post-container">
 
+                {{/* A machine translation says so, and links to the original. */}}
+                {{ if .Params.machine_translated }}
+                {{ with index (where .Translations "Language.Lang" hugo.Sites.Default.Language.Lang) 0 }}
+                {{ $link := printf `<a href="%s" hreflang="%s">%s</a>` .RelPermalink .Language.Locale (i18n "original") }}
+                <p class="translation-note"><em>{{ i18n "machineTranslated" (dict "link" $link) | safeHTML }}</em></p>
+                {{ end }}
+                {{ end }}
+
                 {{ partial "image-gallery" (dict "context" . "album" .Params.album "site" .Site) }}
                 {{ .Content }}
 
@@ -103,13 +104,13 @@
                     {{ if .PrevInSection }}
                     <li class="previous">
                         <a href="{{ .PrevInSection.RelPermalink }}" data-toggle="tooltip" data-placement="top" title="{{ .PrevInSection.Title}}">&larr;
-                            vorheriger Post</a>
+                            {{ i18n "prevPost" }}</a>
                     </li>
                     {{ end }}
                     {{ if .NextInSection }}
                     <li class="next">
-                        <a href="{{ .NextInSection.RelPermalink }}" data-toggle="tooltip" data-placement="top" title="{{ .NextInSection.Title}}">nächster
-                            Post &rarr;</a>
+                        <a href="{{ .NextInSection.RelPermalink }}" data-toggle="tooltip" data-placement="top" title="{{ .NextInSection.Title}}">{{ i18n "nextPost" }}
+                            &rarr;</a>
                     </li>
                     {{ end }}
                 </ul>

@@ -8,13 +8,13 @@
   page.
 */}}
 {{ $networks := slice
-  (dict "key" "email"     "label" "E-Mail")
+  (dict "key" "email"     "label" (i18n "email"))
   (dict "key" "twitter"   "label" "X (Twitter)" "icon" "x")
   (dict "key" "instagram" "label" "Instagram")
   (dict "key" "facebook"  "label" "Facebook")
   (dict "key" "mastodon"  "label" "Mastodon")
   (dict "key" "github"    "label" "GitHub")
-  (dict "key" "rss"       "label" "RSS-Feed")
+  (dict "key" "rss"       "label" (i18n "rssFeed"))
 }}
 {{ $social := site.Params.social | default dict }}
 {{ $known := slice }}

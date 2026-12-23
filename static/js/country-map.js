@@ -18,6 +18,8 @@
   // Oldest country first, as the route visited them.
   var countries = JSON.parse(dataEl.textContent);
   if (!countries.length) return;
+  // UI strings in the page's language, from i18n/*.toml via the shortcode.
+  var T = JSON.parse(mapEl.getAttribute('data-t'));
   var byId = {};
   var byCode = {};
   countries.forEach(function (c) { byId[c.id] = c; byCode[c.cc] = c; });
@@ -37,7 +39,7 @@
     attributionControl: false
   }).setView([20, 10], 1);
   L.control.attribution({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' })
-    .addAttribution('Karte: <a href="https://www.naturalearthdata.com/">Natural Earth</a>')
+    .addAttribution(esc(T.map) + ': <a href="https://www.naturalearthdata.com/">Natural Earth</a>')
     .addTo(map);
 
   function esc(s) {
@@ -164,7 +166,7 @@
   }
 
   function posts(c) {
-    return c.u ? (c.c === 1 ? '1 Post' : c.c + ' Posts') : 'noch keine Posts';
+    return c.u ? (c.c === 1 ? T.one : T.other.replace('{n}', c.c)) : T.none;
   }
 
   // --- Drawing -------------------------------------------------------------

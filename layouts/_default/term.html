@@ -5,7 +5,7 @@
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <div class="site-heading">
                     <h1>{{ .Title }}</h1>
-                    <span class="subheading">{{ len .Pages }} {{ if eq (len .Pages) 1 }}Post{{ else }}Posts{{ end }}</span>
+                    <span class="subheading">{{ i18n "posts" (len .Pages) }}</span>
                 </div>
             </div>
         </div>

@@ -5,9 +5,10 @@
   taxonomy, i.e. the posts from there.
 
   The countries come from two places, so neither has to be complete:
-  - the `countries` in post front matter, matched by German name against
-    data/iso3166.yaml ("USA" -> us). A name it doesn't know is warned
-    about; add it to that country's `de` list.
+  - the `countries` in post front matter, matched by name against
+    data/iso3166.yaml ("USA" -> us): the `de` names, and on the English
+    page also the `en` ones. A name it doesn't know is warned about; add it
+    to that country's list for the page's language.
   - the stops in route.yaml (on the route-data branch), by their
     country_code, which adds a country we've been to but not written
     about yet.
@@ -22,9 +23,14 @@
   hard to hit on a phone, and it works without JavaScript.
 */}}
 {{ $iso := hugo.Data.iso3166 }}
+{{ $lang := site.Language.Lang }}
+{{ $translate := ne $lang "de" }}
 {{ $codeOf := dict }}
 {{ range $cc, $c := $iso }}
   {{ range $c.de }}{{ $codeOf = merge $codeOf (dict (lower .) $cc) }}{{ end }}
+  {{ if $translate }}
+    {{ range index $c $lang }}{{ $codeOf = merge $codeOf (dict (lower .) $cc) }}{{ end }}
+  {{ end }}
 {{ end }}
 
 {{/* Per country code: the date we first got there (from a stop or a post,
@@ -41,7 +47,11 @@
       {{ if or (not (index $first $cc)) (lt .from (index $first $cc)) }}
         {{ $first = merge $first (dict $cc .from) }}
       {{ end }}
-      {{ if not (index $names $cc) }}{{ $names = merge $names (dict $cc .country) }}{{ end }}
+      {{ if not (index $names $cc) }}
+        {{ $name := .country }}
+        {{ if $translate }}{{ with index $iso $cc }}{{ with index . $lang }}{{ $name = index . 0 }}{{ end }}{{ end }}{{ end }}
+        {{ $names = merge $names (dict $cc $name) }}
+      {{ end }}
       {{ $stops = merge $stops (dict $cc ((index $stops $cc | default slice) | append (dict "n" .name "lat" .lat "lon" .lon))) }}
       {{ range .posts }}{{ $slugCode = merge $slugCode (dict (lower .) $cc) }}{{ end }}
     {{ end }}
@@ -58,7 +68,7 @@
       {{ end }}
     {{ end }}
     {{ if not $cc }}
-      {{ warnf "country-map: country %q (front matter) isn't in data/iso3166.yaml; add it to that country's `de` names to put it on the map" .Title }}
+      {{ warnf "country-map: country %q (front matter, %s) isn't in data/iso3166.yaml; add it to that country's `%s` names to put it on the map" .Title $lang $lang }}
       {{ continue }}
     {{ end }}
     {{ $terms = merge $terms (dict $cc $term) }}
@@ -94,8 +104,11 @@
 <link rel="stylesheet" href="{{ "vendor/leaflet/leaflet.css" | relURL }}">
 <link rel="stylesheet" href="{{ "css/country-map.css" | relURL }}">
 <div class="country-map-wrap">
-  <div id="country-map" class="country-map" data-world="{{ "data/world-50m.json" | relURL }}" data-states="{{ "data/states-50m.json" | relURL }}">
-    <noscript><p class="country-map-noscript">Die Karte braucht JavaScript — alle Länder stehen auch in der Liste unten.</p></noscript>
+  {{/* The JS's strings. "{n}" stands in for the count: the plural form
+       comes from i18n, the number from the JS. */}}
+  {{ $t := dict "one" (i18n "posts" 1) "other" (replace (i18n "posts" 99999) "99999" "{n}") "none" (i18n "noPostsYet") "map" (i18n "mapAttribution") }}
+  <div id="country-map" class="country-map" data-world="{{ "data/world-50m.json" | relURL }}" data-states="{{ "data/states-50m.json" | relURL }}" data-t="{{ $t | jsonify }}">
+    <noscript><p class="country-map-noscript">{{ i18n "countryNoscript" }}</p></noscript>
   </div>
   <ul class="country-list">
     {{ range sort $countries "n" }}

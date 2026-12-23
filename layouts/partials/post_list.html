@@ -54,7 +54,7 @@
         <p class="post-card-excerpt">
             {{ with .Description }}{{ . }}{{ else }}{{ partial "plain-summary.html" (dict "page" . "length" 220) }}{{ end }}
         </p>
-        <a class="post-card-more" href="{{ .RelPermalink }}" aria-label="{{ .Title }} lesen">Weiterlesen &rarr;</a>
+        <a class="post-card-more" href="{{ .RelPermalink }}" aria-label="{{ i18n "readPost" .Title }}">{{ i18n "readMore" }} &rarr;</a>
     </div>
 </article>
 {{ end }}

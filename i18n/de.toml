@@ -1,0 +1,69 @@
+# UI strings of the German site; i18n/en.toml has the same keys in English.
+# Templates read them with {{ i18n "key" }} (or T), so a string added to a
+# template goes into both files.
+
+hereNow = "Wir sind gerade hier"
+postedBy = "geposted von {{ .author }} am {{ .date }}"
+prevPost = "vorheriger Post"
+nextPost = "nächster Post"
+comments = "Kommentare"
+allPosts = "Alle Posts"
+countries = "Länder"
+map = "Karte"
+# Pager; "Posts" is separate so phones can leave it out.
+newer = "Neuere"
+older = "Ältere"
+postsWord = "Posts"
+page = "Seite"
+pageOf = "von"
+pages = "Seiten"
+pagesTop = "Seiten (oben)"
+readMore = "Weiterlesen"
+readPost = "{{ . }} lesen"
+termDescription = "Alle Posts aus {{ .term }} – {{ .site }}"
+language = "Sprache"
+email = "E-Mail"
+rssFeed = "RSS-Feed"
+
+
+# Only shown on translated pages, so German never needs these; kept for
+# symmetry with en.toml.
+machineTranslated = "Maschinell übersetzt aus dem {{ .link }}."
+original = "deutschen Original"
+
+# Gallery and PhotoSwipe
+travelPhoto = "Reisefoto"
+photo = "Foto"
+enlarge = "{{ . }} vergrößern"
+pswpClose = "Schließen (Esc)"
+pswpShare = "Teilen"
+pswpFullscreen = "Vollbild"
+pswpZoom = "Zoom"
+pswpPrev = "Zurück (Pfeil links)"
+pswpNext = "Weiter (Pfeil rechts)"
+
+# Route map (layouts/shortcodes/route-map.html, static/js/route-map.js)
+chooseTrip = "Reise auswählen"
+routeNoscript = "Die Karte braucht JavaScript — die ganze Route steht auch in der Liste unten."
+legend = "Legende"
+legendFlight = "Flug"
+legendBoat = "Boot/Fähre"
+legendLand = "Bus, Zug, Auto"
+byFlug = "Flug"
+byBus = "Bus"
+byZug = "Zug"
+byAuto = "Auto"
+byBoot = "Boot"
+byFuss = "zu Fuß"
+since = "seit"
+allTrips = "Alle"
+mapAttribution = "Karte"
+
+# Country map (layouts/shortcodes/country-map.html, static/js/country-map.js)
+countryNoscript = "Die Karte braucht JavaScript — alle Länder stehen auch in der Liste unten."
+noPostsYet = "noch keine Posts"
+
+# A table, so it goes last: every key after it would belong to it.
+[posts]
+one = "{{ .Count }} Post"
+other = "{{ .Count }} Posts"

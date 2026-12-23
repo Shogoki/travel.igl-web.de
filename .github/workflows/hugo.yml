@@ -85,6 +85,19 @@ jobs:
           fi
           exit $status
 
+      # The English site (content.en/) is translated by hand-run
+      # scripts/translate-posts.py, not here: committing translations from
+      # CI would put bot commits on main again. This only points out posts
+      # that have no translation yet, or whose German changed since. They
+      # are simply missing from /en/ until then; it never fails the deploy.
+      - name: Check English translations
+        continue-on-error: true
+        run: |
+          if ! out=$(python3 scripts/translate-posts.py --check 2>&1); then
+            out="${out//'%'/'%25'}"
+            echo "::notice title=English translations out of date::Run python3 scripts/translate-posts.py (see CLAUDE.md, \"English version\"):%0A${out//$'\n'/'%0A'}"
+          fi
+
       - name: Build
         run: |
           # Galleries are fetched from the album API during this build, so a
