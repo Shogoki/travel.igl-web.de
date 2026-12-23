@@ -25,7 +25,9 @@
     t.color = PALETTE[(trips.length - 1 - i) % PALETTE.length];
   });
 
-  var BY = { flug: 'Flug', bus: 'Bus', zug: 'Zug', auto: 'Auto', boot: 'Boot', fuss: 'zu Fuß' };
+  // UI strings in the page's language, from i18n/*.toml via the shortcode.
+  var T = data.t;
+  var BY = T.by;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -39,7 +41,7 @@
   }
 
   function fmtRange(s) {
-    if (!s.to) return 'seit ' + fmtDate(s.from);
+    if (!s.to) return T.since + ' ' + fmtDate(s.from);
     if (s.to === s.from) return fmtDate(s.from);
     return fmtDate(s.from) + ' – ' + fmtDate(s.to);
   }
@@ -83,7 +85,7 @@
     attributionControl: false
   });
   L.control.attribution({ prefix: '<a href="https://leafletjs.com">Leaflet</a>' })
-    .addAttribution('Karte: <a href="https://www.naturalearthdata.com/">Natural Earth</a>')
+    .addAttribution(esc(T.map) + ': <a href="https://www.naturalearthdata.com/">Natural Earth</a>')
     .addTo(map);
 
   map.createPane('basemap').style.zIndex = 250;
@@ -189,8 +191,8 @@
   if (data.here && data.here.lat != null) {
     here = L.marker([data.here.lat, unwrap(data.here.lon, centre)], {
       icon: L.divIcon({ className: 'route-here', iconSize: [18, 18] }),
-      keyboard: false, zIndexOffset: 1000, title: 'Wir sind gerade hier'
-    }).bindPopup('<div class="route-popup"><strong>Wir sind gerade hier:</strong><br>' + esc(data.here.name) + '</div>');
+      keyboard: false, zIndexOffset: 1000, title: T.here
+    }).bindPopup('<div class="route-popup"><strong>' + esc(T.here) + ':</strong><br>' + esc(data.here.name) + '</div>');
   }
 
   // --- Trip filter ---------------------------------------------------------
@@ -228,7 +230,7 @@
     buttons.push({ el: el, trip: trip });
   }
 
-  button('Alle', null);
+  button(T.all, null);
   trips.forEach(function (t) {
     var y1 = t.stops[0].from.slice(0, 4);
     var last = t.stops[t.stops.length - 1];

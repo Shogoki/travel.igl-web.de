@@ -24,11 +24,13 @@ China, India, Russia and South Africa.
 
 `data/iso3166.yaml` (outside `static/`, read by Hugo) is derived, not
 copied: the alpha-2 and numeric columns of `codes.json` and the German
-names of `langs/de.json` from
+and English names of `langs/de.json` and `langs/en.json` from
 [i18n-iso-countries](https://www.npmjs.com/package/i18n-iso-countries)
 7.14.0 (MIT), plus each code's flag emoji, rewritten as YAML. Names we
-use that the package doesn't have may be added to a country's `de` list
-by hand.
+use that the package doesn't have may be added to a country's `de` (or
+`en`) list by hand. Where the package's first English name is the formal
+one, the short name was moved to the front (Russia, Laos, Taiwan, Iran,
+…), and "USA" leads for the United States, as in the posts.
 
 Leaflet's marker PNGs (`dist/images/`) are left out: the route map draws
 circle markers and a CSS marker, so it never requests them.
